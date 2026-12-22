@@ -1,58 +1,230 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# DeskFlow Backend
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+REST API for DeskFlow, an internal IT helpdesk and ticket management system.
 
-## About Laravel
+## Technology Stack
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+| Technology | Purpose |
+|---|---|
+| PHP 8.4 | Backend runtime |
+| Laravel 13 | Application framework |
+| MySQL 8.4 | Relational database |
+| Laravel Sanctum | SPA authentication |
+| Laravel Sail | Docker development environment |
+| Mailpit | Local email testing |
+| PHPUnit | Automated testing |
+| Laravel Pint | Code formatting |
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Architecture
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+The backend follows Laravel's MVC conventions with additional
+classes for business operations, authorization and API responses.
 
-## Learning Laravel
+### Current structure
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```text
+app/
+├── Enums/          Shared enumerations
+├── Exceptions/     Business exceptions and API error handling
+├── Http/           HTTP controllers
+├── Models/         Eloquent models
+├── Providers/      Service providers
+└── Support/        Shared API response helpers
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### Planned structure
 
-## Contributing
+```text
+app/
+├── Actions/        Business operations and transactions
+├── Events/         Domain events
+├── Http/
+│   ├── Requests/   Input validation
+│   └── Resources/  API resource transformation
+├── Notifications/  Email and database notifications
+└── Policies/       Resource authorization
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Getting Started
 
-## Code of Conduct
+### Prerequisites
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- PHP 8.4 with Laravel-required extensions
+- Composer 2
+- Docker with Docker Compose
+- Git
 
-## Security Vulnerabilities
+### Installation
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Clone the repository.
 
-## License
+```bash
+git clone https://github.com/tcminh1411/deskflow.git
+cd deskflow/backend
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Install dependencies and prepare the environment.
+
+```bash
+cp .env.example .env
+composer install
+php artisan key:generate
+```
+
+Start the development containers.
+
+```bash
+./vendor/bin/sail up -d
+```
+
+Wait until MySQL is healthy.
+
+```bash
+./vendor/bin/sail ps
+```
+
+Run database migrations.
+
+```bash
+./vendor/bin/sail artisan migrate
+```
+
+## Local Services
+
+| Service | Address |
+|---|---|
+| Backend | http://localhost:8000 |
+| Frontend (planned) | http://localhost:5174 |
+| MySQL | 127.0.0.1:3308 |
+| Mailpit | http://localhost:8026 |
+| SMTP | 127.0.0.1:1026 |
+
+Laravel connects to MySQL through the internal Docker network
+using mysql:3306.
+
+## API Endpoints
+
+| Method | Endpoint | Authentication |
+|---|---|---|
+| GET | / | Public |
+| GET | /up | Public |
+| GET | /sanctum/csrf-cookie | Public |
+| GET | /api/v1/me | Required |
+
+## Authentication
+
+The API is configured for Laravel Sanctum SPA authentication
+using session cookies and CSRF protection.
+
+The frontend must send credentials and the XSRF token with
+applicable requests.
+
+Login and logout endpoints are under development.
+
+## API Response Format
+
+### Successful response
+
+```json
+{
+  "data": {
+    "id": 1,
+    "name": "Example User",
+    "email": "user@example.com"
+  }
+}
+```
+
+### Error response
+
+```json
+{
+  "code": "UNAUTHENTICATED",
+  "message": "Vui lòng đăng nhập.",
+  "errors": {}
+}
+```
+
+## Error Codes
+
+| HTTP | Code |
+|---|---|
+| 401 | UNAUTHENTICATED |
+| 403 | FORBIDDEN |
+| 404 | NOT_FOUND |
+| 405 | METHOD_NOT_ALLOWED |
+| 409 | CONFLICT |
+| 419 | CSRF_TOKEN_MISMATCH |
+| 422 | VALIDATION_ERROR |
+| 429 | TOO_MANY_REQUESTS |
+| 500 | INTERNAL_SERVER_ERROR |
+
+## Testing
+
+Run the complete test suite.
+
+```bash
+./vendor/bin/sail artisan test
+```
+
+Run individual test suites.
+
+```bash
+./vendor/bin/sail artisan test --filter=ApiStatusTest
+./vendor/bin/sail artisan test --filter=ApiExceptionHandlerTest
+./vendor/bin/sail artisan test --filter=ApiAuthenticationTest
+```
+
+Current test coverage includes:
+
+- API availability and health checks
+- Authentication requirements
+- Authenticated profile responses
+- CORS and preflight requests
+- CSRF cookie initialization
+- Exception response formatting
+- Validation error details
+- HTTP header preservation
+- Internal error information protection
+
+## Code Quality
+
+Check code style.
+
+```bash
+./vendor/bin/sail pint --test
+```
+
+Automatically format code.
+
+```bash
+./vendor/bin/sail pint
+```
+
+## Useful Commands
+
+```bash
+# Start containers
+./vendor/bin/sail up -d
+
+# Stop containers
+./vendor/bin/sail down
+
+# List API routes
+./vendor/bin/sail artisan route:list --path=api
+
+# Clear application caches
+./vendor/bin/sail artisan optimize:clear
+
+# Check migration status
+./vendor/bin/sail artisan migrate:status
+
+# Start a queue worker
+./vendor/bin/sail artisan queue:work
+```
+
+## Development Status
+
+The backend infrastructure is configured.
+Authentication workflows and ticket management features
+are under development.
