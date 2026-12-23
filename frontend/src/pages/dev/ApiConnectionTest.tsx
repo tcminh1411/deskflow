@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { Server, LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -6,44 +6,56 @@ import { apiClient } from "@/api/client";
 import type { ApiError } from "@/api/types";
 
 export function ApiConnectionTest() {
-  const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState("");
-  const [success, setSuccess] = useState(false);
-
-  async function checkConnection() {
-    setLoading(true);
-    setResult("");
-    setSuccess(false);
-
-    try {
-      await apiClient.get("/sanctum/csrf-cookie");
+  const {
+    data,
+    error,
+    isFetching: loading,
+    isSuccess: success,
+    refetch,
+  } = useQuery({
+    queryKey: ["dev", "api-connection"],
+    queryFn: async ({ signal }) => {
+      await apiClient.get("/sanctum/csrf-cookie", { signal });
 
       const response = await apiClient.get("/api/v1/me", {
+        signal,
         validateStatus: (status) => status === 200 || status === 401,
       });
 
-      if (response.status === 200) {
-        setResult("Kết nối thành công. Đã đăng nhập.");
-        setSuccess(true);
-      } else if (response.data?.code === "UNAUTHENTICATED") {
-        setResult("Kết nối thành công. Chưa đăng nhập.");
-        setSuccess(true);
-      } else {
-        setResult("Phản hồi API không đúng định dạng.");
+      if (response.status === 200 && response.data?.data?.id != null) {
+        return "Kết nối thành công. Đã đăng nhập.";
       }
-    } catch (error) {
-      if (axios.isAxiosError<ApiError>(error)) {
-        setResult(
-          error.response?.data?.message ??
-            "Không thể kết nối backend. Kiểm tra Docker và CORS."
-        );
-      } else {
-        setResult("Đã xảy ra lỗi không xác định.");
+
+      if (
+        response.status === 401 &&
+        response.data?.code === "UNAUTHENTICATED"
+      ) {
+        return "Kết nối thành công. Chưa đăng nhập.";
       }
-    } finally {
-      setLoading(false);
-    }
+
+      throw new Error("Phản hồi API không đúng định dạng.");
+    },
+    enabled: false,
+    retry: false,
+    networkMode: "always",
+  });
+
+  function checkConnection() {
+    void refetch();
   }
+
+  function getErrorMessage() {
+    if (axios.isAxiosError<ApiError>(error)) {
+      return (
+        error.response?.data?.message ??
+        "Không thể kết nối backend. Kiểm tra Docker và CORS."
+      );
+    }
+
+    return error?.message ?? "";
+  }
+
+  const result = loading ? "" : error ? getErrorMessage() : data;
 
   return (
     <section className="mt-5 rounded-xl border bg-card p-5">
