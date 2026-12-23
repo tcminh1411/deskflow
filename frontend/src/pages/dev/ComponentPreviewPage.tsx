@@ -1,3 +1,4 @@
+import { LoginFormPreview } from "./LoginFormPreview";
 import { ApiConnectionTest } from "./ApiConnectionTest";
 import { TicketStatusBadge } from "@/features/tickets/components/TicketStatusBadge";
 import { TicketPriorityBadge } from "@/features/tickets/components/TicketPriorityBadge";
@@ -64,6 +65,7 @@ function ComponentPreviewPage() {
         </section>
 
         <ApiConnectionTest />
+        <LoginFormPreview />
 
       </div>
     </main>
