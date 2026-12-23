@@ -26,10 +26,7 @@ export function ApiConnectionTest() {
         return "Kết nối thành công. Đã đăng nhập.";
       }
 
-      if (
-        response.status === 401 &&
-        response.data?.code === "UNAUTHENTICATED"
-      ) {
+      if (response.status === 401 && response.data?.code === "UNAUTHENTICATED") {
         return "Kết nối thành công. Chưa đăng nhập.";
       }
 
@@ -46,10 +43,7 @@ export function ApiConnectionTest() {
 
   function getErrorMessage() {
     if (axios.isAxiosError<ApiError>(error)) {
-      return (
-        error.response?.data?.message ??
-        "Không thể kết nối backend. Kiểm tra Docker và CORS."
-      );
+      return error.response?.data?.message ?? "Không thể kết nối backend. Kiểm tra Docker và CORS.";
     }
 
     return error?.message ?? "";
@@ -70,11 +64,7 @@ export function ApiConnectionTest() {
       </Button>
 
       {result && (
-        <p className={`mt-3 text-sm ${
-          success ? "text-emerald-700" : "text-red-600"
-        }`}>
-          {result}
-        </p>
+        <p className={`mt-3 text-sm ${success ? "text-emerald-700" : "text-red-600"}`}>{result}</p>
       )}
     </section>
   );

@@ -1,10 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "react",
-    "typescript",
-    "oxc"
-  ],
+  "plugins": ["react", "typescript", "oxc"],
   "rules": {
     "react/rules-of-hooks": "error",
     "react/only-export-components": [
@@ -16,31 +12,23 @@
   },
   "overrides": [
     {
-      "files": [
-        "src/components/ui/button.tsx"
-      ],
+      "files": ["src/components/ui/button.tsx"],
       "rules": {
         "react/only-export-components": [
           "warn",
           {
-            "allowExportNames": [
-              "buttonVariants"
-            ]
+            "allowExportNames": ["buttonVariants"]
           }
         ]
       }
     },
     {
-      "files": [
-        "src/components/ui/badge.tsx"
-      ],
+      "files": ["src/components/ui/badge.tsx"],
       "rules": {
         "react/only-export-components": [
           "warn",
           {
-            "allowExportNames": [
-              "badgeVariants"
-            ]
+            "allowExportNames": ["badgeVariants"]
           }
         ]
       }

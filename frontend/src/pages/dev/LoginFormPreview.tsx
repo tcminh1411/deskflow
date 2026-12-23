@@ -7,10 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-import {
-  loginSchema,
-  type LoginFormValues,
-} from "@/features/auth/schemas/loginSchema";
+import { loginSchema, type LoginFormValues } from "@/features/auth/schemas/loginSchema";
 
 export function LoginFormPreview() {
   const [showPassword, setShowPassword] = useState(false);
@@ -35,9 +32,7 @@ export function LoginFormPreview() {
 
   return (
     <section className="mt-5 rounded-xl border bg-card p-5">
-      <h2 className="mb-1 font-semibold">
-        Kiểm tra form đăng nhập
-      </h2>
+      <h2 className="mb-1 font-semibold">Kiểm tra form đăng nhập</h2>
 
       <p className="mb-5 text-sm text-muted-foreground">
         Dữ liệu thử nghiệm, chưa gửi đến máy chủ.
@@ -86,17 +81,11 @@ export function LoginFormPreview() {
 
             <button
               type="button"
-              className="absolute inset-y-0 right-0 flex w-10
-                         items-center justify-center text-muted-foreground
-                         hover:text-foreground"
+              className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-muted-foreground hover:text-foreground"
               aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
               onClick={() => setShowPassword(!showPassword)}
             >
-              {showPassword ? (
-                <EyeOff className="size-4" />
-              ) : (
-                <Eye className="size-4" />
-              )}
+              {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
             </button>
           </div>
 

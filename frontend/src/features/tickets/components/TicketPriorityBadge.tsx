@@ -33,7 +33,7 @@ export function TicketPriorityBadge({ priority }: Props) {
       variant="outline"
       className={cn(
         "inline-flex h-7 w-[100px] shrink-0 items-center justify-center",
-        "rounded-full whitespace-nowrap text-xs font-medium",
+        "rounded-full text-xs font-medium whitespace-nowrap",
         config.color,
       )}
     >

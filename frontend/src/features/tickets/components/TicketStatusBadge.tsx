@@ -41,7 +41,7 @@ export function TicketStatusBadge({ status }: Props) {
       variant="outline"
       className={cn(
         "inline-flex h-7 w-[124px] shrink-0 items-center justify-center",
-        "rounded-full whitespace-nowrap text-xs font-medium",
+        "rounded-full text-xs font-medium whitespace-nowrap",
         config.color,
       )}
     >

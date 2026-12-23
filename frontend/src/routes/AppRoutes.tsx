@@ -10,9 +10,7 @@ export function AppRoutes() {
 
       <Route path="/dashboard" element={<DashboardPage />} />
 
-      {import.meta.env.DEV && (
-        <Route path="/dev/components" element={<ComponentPreviewPage />} />
-      )}
+      {import.meta.env.DEV && <Route path="/dev/components" element={<ComponentPreviewPage />} />}
 
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
